@@ -38,6 +38,8 @@ def self_check(text: str) -> None:
         sys.exit("self-check failed: target price missing from entry")
     if f"${INVALIDATION:,}" not in text:
         sys.exit("self-check failed: invalidation price missing from entry")
+    if "next Friday" not in text:
+        sys.exit("self-check failed: entry must name next Friday")
     if not INVALIDATION > TARGET:
         sys.exit(
             "self-check failed: invalidation level "
